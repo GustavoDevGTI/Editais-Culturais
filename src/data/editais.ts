@@ -7,9 +7,12 @@ export const editais: Edital[] = [
     summary: "Seleciona propostas de formação artístico-cultural em Amargosa, como oficinas, cursos livres, laboratórios e outras atividades formativas.",
     category: "Formação cultural",
     status: "Aberto",
-    deadline: "Inscrições por 10 dias úteis após a publicação em 19 de novembro de 2026",
+    deadline: "Inscrições até 4 de dezembro de 2026",
+    // A errata informa o último dia, sem horário; encerrar a exibição após essa data em Brasília.
+    deadlineAt: "2026-12-05T00:00:00-03:00",
+    closedDeadline: "Inscrições encerradas em 4 de dezembro de 2026",
     publishedDate: "2026-11-19",
-    updatedDate: "2026-11-19",
+    updatedDate: "2026-12-01",
     publishedAt: "Publicado em 19 de novembro de 2026",
     label: "Chamada pública nº 003/2026",
     audience: "Agentes culturais e grupos ou coletivos culturais cadastrados em Amargosa.",
@@ -18,6 +21,16 @@ export const editais: Edital[] = [
     pageCount: 15,
     cardImage: "images/pnab-logo.png",
     cardImageAlt: "Logo da Política Nacional Aldir Blanc — PNAB",
+    relatedDocuments: [
+      {
+        id: "errata-cronograma",
+        routeNumber: "01",
+        title: "Errata ao edital — atualização do cronograma",
+        publishedAt: "1º de dezembro de 2026",
+        pdfFile: "documents/chamada-publica-formacao-artistico-cultural-003-2026-errata-cronograma.pdf",
+        pageCount: 2,
+      },
+    ],
     externalAccess: {
       url: "https://forms.gle/sStKP2jwX11Mco248",
       label: "Inscrever-se no formulário",
