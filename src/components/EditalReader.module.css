@@ -174,6 +174,7 @@
 }
 
 .deadline svg { width: 1rem; height: 1rem; flex: 0 0 auto; color: var(--terracotta); }
+.deadlineUpdated { height: auto; border: 1px solid #e5bd7b; border-radius: 0.45rem; background: #fff1d9; padding: 0.3rem 0.5rem; color: #6f4515; font-weight: 800; }
 
 .searchBlock {
   flex: 0 0 auto;
@@ -662,6 +663,7 @@
   .pageLabel,
   .status,
   .deadline { height: 1.6rem; }
+  .deadlineUpdated { height: auto; }
   .externalNotice { padding-block: 0.5rem; }
   .workspace { margin-bottom: 0.5rem; }
   .sidebar { gap: 0.65rem; }

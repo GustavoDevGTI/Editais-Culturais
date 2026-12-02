@@ -28,7 +28,7 @@ export function EditalCard({ edital, number, onOpen }: EditalCardProps) {
       <div className={styles.cardTopline}>
         <div className={styles.statusMeta}>
           <span className={`${styles.status} ${statusClass}`}><i />{edital.status === "Aberto" && edital.deadlineAt ? <DeadlineCountdown deadlineAt={edital.deadlineAt} /> : edital.status}</span>
-          <span className={styles.toplineDeadline}><CalendarDays aria-hidden="true" />{edital.deadline}</span>
+          <span className={`${styles.toplineDeadline} ${edital.deadlineUpdatedByErrata ? styles.deadlineUpdated : ""}`}><CalendarDays aria-hidden="true" />{edital.deadline}</span>
         </div>
         <span className={styles.category}>{edital.category}</span>
       </div>

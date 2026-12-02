@@ -24,6 +24,7 @@ export interface Edital {
   category: Categoria;
   status: Status;
   deadline: string;
+  deadlineUpdatedByErrata?: boolean;
   deadlineAt?: string;
   closedDeadline?: string;
   publishedDate: string;

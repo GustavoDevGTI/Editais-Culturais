@@ -7,10 +7,11 @@ export const editais: Edital[] = [
     summary: "Seleciona propostas de formação artístico-cultural em Amargosa, como oficinas, cursos livres, laboratórios e outras atividades formativas.",
     category: "Formação cultural",
     status: "Aberto",
-    deadline: "Inscrições até 4 de dezembro de 2026",
+    deadline: "Prazo atualizado pela errata: inscrições até 4 de dezembro de 2026",
+    deadlineUpdatedByErrata: true,
     // A errata informa o último dia, sem horário; encerrar a exibição após essa data em Brasília.
     deadlineAt: "2026-12-05T00:00:00-03:00",
-    closedDeadline: "Inscrições encerradas em 4 de dezembro de 2026",
+    closedDeadline: "Inscrições encerradas em 4 de dezembro de 2026 (prazo atualizado pela errata)",
     publishedDate: "2026-11-19",
     updatedDate: "2026-12-01",
     publishedAt: "Publicado em 19 de novembro de 2026",

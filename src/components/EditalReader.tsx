@@ -434,7 +434,7 @@ export function EditalReader({ activeId, documentId, editais, onBack, onDocument
             <p className={`section-kicker ${styles.pageLabel}`}>{activeEdital.label}</p>
             <div className={styles.pageMeta}>
               <span className={`${styles.status} ${statusClass}`}>{activeEdital.status === "Aberto" && activeEdital.deadlineAt ? <DeadlineCountdown deadlineAt={activeEdital.deadlineAt} /> : activeEdital.status}</span>
-              <span className={styles.deadline}><CalendarDays aria-hidden="true" />{activeEdital.deadline}</span>
+              <span className={`${styles.deadline} ${activeEdital.deadlineUpdatedByErrata ? styles.deadlineUpdated : ""}`}><CalendarDays aria-hidden="true" />{activeEdital.deadline}</span>
             </div>
           </div>
           <h1 id="edital-title">{activeEdital.title}</h1>

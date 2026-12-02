@@ -64,7 +64,7 @@ export function AllEditaisPage(props: AllEditaisPageProps) {
                     <span className={styles.topline}>
                       <span className={styles.statusMeta}>
                         <span className={`${styles.status} ${statusClass}`}><i />{edital.status === "Aberto" && edital.deadlineAt ? <DeadlineCountdown deadlineAt={edital.deadlineAt} /> : edital.status}</span>
-                        <span className={styles.toplineDeadline}><CalendarDays aria-hidden="true" />{edital.deadline}</span>
+                        <span className={`${styles.toplineDeadline} ${edital.deadlineUpdatedByErrata ? styles.deadlineUpdated : ""}`}><CalendarDays aria-hidden="true" />{edital.deadline}</span>
                       </span>
                       <span className={styles.category}>{edital.category}</span>
                     </span>
