@@ -8,6 +8,23 @@
   color: var(--ink);
 }
 
+@media (min-width: 1201px) {
+  .readerScrollReveal {
+    height: auto;
+    min-height: 100dvh;
+    grid-template-rows: auto auto auto;
+    overflow: visible;
+    padding-bottom: calc(var(--reader-expand-range) - var(--reader-expand));
+  }
+
+  .readerScrollReveal .workspace {
+    height: calc(var(--reader-base-height) + var(--reader-expand));
+  }
+
+  .readerScrollReveal .documentViewport { overscroll-behavior-y: auto; }
+  .readerExpanding .documentViewport { overflow-y: hidden; }
+}
+
 .topbar {
   position: relative;
   z-index: 5;

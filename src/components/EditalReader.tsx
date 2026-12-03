@@ -75,6 +75,10 @@ export function EditalReader({ activeId, documentId, editais, onBack, onDocument
   const [mobileContinuousMode, setMobileContinuousMode] = useState(() => window.matchMedia("(max-width: 720px)").matches);
   const [draggingDocument, setDraggingDocument] = useState(false);
   const [activeMatchId, setActiveMatchId] = useState<string | null>(null);
+  const readerShellRef = useRef<HTMLDivElement>(null);
+  const topbarRef = useRef<HTMLElement>(null);
+  const pageHeaderRef = useRef<HTMLElement>(null);
+  const workspaceRef = useRef<HTMLElement>(null);
   const documentViewportRef = useRef<HTMLDivElement>(null);
   const userAdjustedZoomRef = useRef(false);
   const matchNavigationPageRef = useRef<number | null>(null);
@@ -88,6 +92,61 @@ export function EditalReader({ activeId, documentId, editais, onBack, onDocument
     updateMode();
     media.addEventListener("change", updateMode);
     return () => media.removeEventListener("change", updateMode);
+  }, []);
+
+  useEffect(() => {
+    const shell = readerShellRef.current;
+    const workspace = workspaceRef.current;
+    if (!shell || !workspace) return;
+
+    const desktop = window.matchMedia("(min-width: 1201px)");
+    let expansionRange = 0;
+    let scrollFrame = 0;
+
+    const updateScroll = () => {
+      scrollFrame = 0;
+      if (!desktop.matches) return;
+      const progress = Math.min(expansionRange, Math.max(0, window.scrollY - shell.offsetTop));
+      shell.style.setProperty("--reader-expand", `${progress}px`);
+      shell.classList.toggle(styles.readerExpanding, progress < expansionRange - 1);
+    };
+
+    const measure = () => {
+      if (!desktop.matches) {
+        shell.classList.remove(styles.readerScrollReveal, styles.readerExpanding);
+        return;
+      }
+
+      const shellTop = shell.getBoundingClientRect().top + window.scrollY;
+      const workspaceTop = workspace.getBoundingClientRect().top + window.scrollY;
+      const bottomMargin = parseFloat(window.getComputedStyle(workspace).marginBottom) || 0;
+      expansionRange = Math.max(0, Math.round(workspaceTop - shellTop));
+      const baseHeight = Math.max(0, window.innerHeight - expansionRange - bottomMargin);
+
+      shell.style.setProperty("--reader-expand-range", `${expansionRange}px`);
+      shell.style.setProperty("--reader-base-height", `${baseHeight}px`);
+      shell.classList.add(styles.readerScrollReveal);
+      updateScroll();
+    };
+
+    const onScroll = () => {
+      if (!scrollFrame) scrollFrame = window.requestAnimationFrame(updateScroll);
+    };
+    const observer = new ResizeObserver(measure);
+    if (topbarRef.current) observer.observe(topbarRef.current);
+    if (pageHeaderRef.current) observer.observe(pageHeaderRef.current);
+    desktop.addEventListener("change", measure);
+    window.addEventListener("resize", measure);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    measure();
+
+    return () => {
+      if (scrollFrame) window.cancelAnimationFrame(scrollFrame);
+      observer.disconnect();
+      desktop.removeEventListener("change", measure);
+      window.removeEventListener("resize", measure);
+      window.removeEventListener("scroll", onScroll);
+    };
   }, []);
 
   useEffect(() => {
@@ -416,9 +475,9 @@ export function EditalReader({ activeId, documentId, editais, onBack, onDocument
     .trim()), [pageTextItems]);
 
   return (
-    <div className={`${styles.readerShell} cultural-pattern-bg`}>
+    <div ref={readerShellRef} className={`${styles.readerShell} cultural-pattern-bg`}>
       <a className="skip-link" href="#documento-edital">Pular para o documento</a>
-      <header className={styles.topbar}>
+      <header ref={topbarRef} className={styles.topbar}>
         <button className={styles.backButton} type="button" onClick={onBack}>
           <ArrowLeft aria-hidden="true" /> Voltar aos editais
         </button>
@@ -428,7 +487,7 @@ export function EditalReader({ activeId, documentId, editais, onBack, onDocument
         <div className={styles.accessibility}><AccessibilityMenu /></div>
       </header>
 
-      <section className={styles.pageHeader} aria-labelledby="edital-title">
+      <section ref={pageHeaderRef} className={styles.pageHeader} aria-labelledby="edital-title">
         <div className={styles.pageHeading}>
           <div className={styles.pageHeadingTop}>
             <p className={`section-kicker ${styles.pageLabel}`}>{activeEdital.label}</p>
@@ -451,7 +510,7 @@ export function EditalReader({ activeId, documentId, editais, onBack, onDocument
         </div>
       </section>
 
-      <main className={styles.workspace} id="documento-edital">
+      <main ref={workspaceRef} className={styles.workspace} id="documento-edital">
         <aside className={styles.sidebar} aria-label="Busca e navegação dos editais">
           <section className={styles.searchBlock}>
             <h2>Buscar neste edital</h2>
