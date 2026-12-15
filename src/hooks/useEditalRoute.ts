@@ -6,10 +6,8 @@ type EditalOrigin = "home" | "all" | "accessibility";
 
 export function getEditalHash(id: string) {
   const edital = editais.find((item) => item.id === id);
-  const defaultDocument = edital?.relatedDocuments?.find(
-    (document) => document.id === edital.defaultDocumentId,
-  );
-  const suffix = defaultDocument ? `/${defaultDocument.routeNumber}` : "";
+  const latestDocument = edital?.relatedDocuments?.at(-1);
+  const suffix = latestDocument ? `/${latestDocument.routeNumber}` : "";
   return `#/editais/${encodeURIComponent(id)}${suffix}`;
 }
 

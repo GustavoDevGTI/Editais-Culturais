@@ -106,7 +106,6 @@ export const editais: Edital[] = [
     pageCount: 45,
     cardImage: "images/pnab-logo.png",
     cardImageAlt: "Logo da Política Nacional Aldir Blanc — PNAB",
-    defaultDocumentId: "convocacao-assinatura-termos",
     relatedDocuments: [
       {
         id: "errata-01",

@@ -38,7 +38,6 @@ export interface Edital {
   pageCount?: number;
   cardImage?: string;
   cardImageAlt?: string;
-  defaultDocumentId?: string;
   relatedDocuments?: EditalDocument[];
   externalAccess?: EditalExternalAccess;
 }
